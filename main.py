@@ -49,7 +49,7 @@ weights = [65, 25, 8, 2]
 
 # ! ---------------- цикл открытмя _________________#
 while True:
-    choice = input('Какой кейс желаете выбрать? ').lower()
+    choice = input('Какой кейс желаете выбрать? ').lower().strip()
     result = cases[choice]
     repeat = 'yes'
     while  repeat == 'yes':
@@ -59,7 +59,7 @@ while True:
         print(f'Редкость: {choice_rarity}')
         print(f'Выпало: {choice_item}')
         print('========================================')
-        repeat = input('Открыть еще раз?').lower()
+        repeat = input('Открыть еще раз?').lower().strip()
         print()
 # ! ---------------- цикл открытмя _________________#
 
