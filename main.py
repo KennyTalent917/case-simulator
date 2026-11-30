@@ -49,8 +49,13 @@ weights = [65, 25, 8, 2]
 
 # ! ---------------- цикл открытмя _________________#
 while True:
-    choice = input('Какой кейс желаете выбрать? ').lower()
-    result = cases[choice]
+    try:
+        choice = input('Какой кейс желаете выбрать? ').lower().strip()
+        result = cases[choice]
+    except KeyError:
+        print('введите кейс!')
+        continue
+
     repeat = 'yes'
     while  repeat == 'yes':
         choice_rarity = random.choices(list(result.keys()), weights=weights, k=1)[0]
@@ -59,8 +64,13 @@ while True:
         print(f'Редкость: {choice_rarity}')
         print(f'Выпало: {choice_item}')
         print('========================================')
-        repeat = input('Открыть еще раз?').lower()
+        repeat = input('Открыть еще раз?').lower().strip()
         print()
+        while repeat != "yes" and repeat != 'no':
+            print('введите yes или no')
+            print()
+            repeat = input('Открыть еще раз?').lower().strip()
+    print()
 # ! ---------------- цикл открытмя _________________#
 
 
